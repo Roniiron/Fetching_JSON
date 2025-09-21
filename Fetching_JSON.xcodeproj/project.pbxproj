@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		E07025032E8082F000185B6C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E07024992E806A8000185B6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E07024A02E806A8000185B6C;
+			remoteInfo = Fetching_JSON;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		E07024A12E806A8000185B6C /* Fetching_JSON.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fetching_JSON.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E07024FF2E8082F000185B6C /* Fetching_JSONTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Fetching_JSONTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = Fetching_JSON;
 			sourceTree = "<group>";
 		};
+		E07025002E8082F000185B6C /* Fetching_JSONTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Fetching_JSONTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E070249E2E806A8000185B6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E07024FC2E8082F000185B6C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				E07024A32E806A8000185B6C /* Fetching_JSON */,
+				E07025002E8082F000185B6C /* Fetching_JSONTests */,
 				E07024A22E806A8000185B6C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				E07024A12E806A8000185B6C /* Fetching_JSON.app */,
+				E07024FF2E8082F000185B6C /* Fetching_JSONTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = E07024A12E806A8000185B6C /* Fetching_JSON.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E07024FE2E8082F000185B6C /* Fetching_JSONTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E07025052E8082F000185B6C /* Build configuration list for PBXNativeTarget "Fetching_JSONTests" */;
+			buildPhases = (
+				E07024FB2E8082F000185B6C /* Sources */,
+				E07024FC2E8082F000185B6C /* Frameworks */,
+				E07024FD2E8082F000185B6C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E07025042E8082F000185B6C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E07025002E8082F000185B6C /* Fetching_JSONTests */,
+			);
+			name = Fetching_JSONTests;
+			packageProductDependencies = (
+			);
+			productName = Fetching_JSONTests;
+			productReference = E07024FF2E8082F000185B6C /* Fetching_JSONTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					E07024A02E806A8000185B6C = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					E07024FE2E8082F000185B6C = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = E07024A02E806A8000185B6C;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				E07024A02E806A8000185B6C /* Fetching_JSON */,
+				E07024FE2E8082F000185B6C /* Fetching_JSONTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		E070249F2E806A8000185B6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E07024FD2E8082F000185B6C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E07024FB2E8082F000185B6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E07025042E8082F000185B6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E07024A02E806A8000185B6C /* Fetching_JSON */;
+			targetProxy = E07025032E8082F000185B6C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		E07024AD2E806A8200185B6C /* Debug */ = {
@@ -300,6 +375,40 @@
 			};
 			name = Release;
 		};
+		E07025062E8082F000185B6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Roni.Fetching-JSONTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fetching_JSON.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fetching_JSON";
+			};
+			name = Debug;
+		};
+		E07025072E8082F000185B6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Roni.Fetching-JSONTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fetching_JSON.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fetching_JSON";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -317,6 +426,15 @@
 			buildConfigurations = (
 				E07024B02E806A8200185B6C /* Debug */,
 				E07024B12E806A8200185B6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E07025052E8082F000185B6C /* Build configuration list for PBXNativeTarget "Fetching_JSONTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E07025062E8082F000185B6C /* Debug */,
+				E07025072E8082F000185B6C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

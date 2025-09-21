@@ -11,7 +11,7 @@ import SwiftUI
 struct Fetching_JSONApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            PostsView()
         }
     }
 }
