@@ -1,5 +1,5 @@
 //
-//  HTTPClient.swift
+//  NetworkService.swift
 //  Fetching_JSON
 //
 //  Created by Roni on 21. 9. 2025..
@@ -7,11 +7,11 @@
 
 import Foundation
 
-protocol HTTPClient {
+protocol NetworkServiceProtocol {
     func fetch<T: Decodable>(_ endpoint: Endpoint) async throws -> T
 }
 
-final class URLSessionHTTPClient {
+final class NetworkService {
     private let session: URLSession
     private let decoder: JSONDecoder
     
@@ -24,8 +24,8 @@ final class URLSessionHTTPClient {
     }
 }
 
-// MARK: - HTTPClient
-extension URLSessionHTTPClient: HTTPClient {
+// MARK: - NetworkServiceProtocol
+extension NetworkService: NetworkServiceProtocol {
     func fetch<T: Decodable>(_ endpoint: Endpoint) async throws -> T {
         do {
             let (data, response) = try await session.data(for: endpoint.urlRequest)

@@ -11,17 +11,17 @@ import XCTest
 @MainActor
 final class PostsViewModelTests: XCTestCase {
     private var sut: PostsViewModel!
-    private var mockClient: MockHTTPClient!
+    private var mockNetworkService: MockNetworkService!
     
     override func setUp() {
         super.setUp()
-        mockClient = MockHTTPClient()
-        sut = PostsViewModel(client: mockClient)
+        mockNetworkService = MockNetworkService()
+        sut = PostsViewModel(networkService: mockNetworkService)
     }
     
     override func tearDown() {
         sut = nil
-        mockClient = nil
+        mockNetworkService = nil
         super.tearDown()
     }
     
@@ -30,39 +30,29 @@ final class PostsViewModelTests: XCTestCase {
             PostModel(userId: 1, id: 1, title: "Test", body: "Test body"),
             PostModel(userId: 1, id: 2, title: "Test 2", body: "Test body 2")
         ]
-        mockClient.result = .success(posts)
+        mockNetworkService.result = .success(posts)
         
-        sut.fetchPosts()
+        await sut.fetchPosts()
         
-        let expectation = XCTestExpectation(description: "Fetch posts")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            if case .loaded(let loadedPosts) = self.sut.state {
-                XCTAssertEqual(loadedPosts.count, 2, "Should load exactly 2 posts")
-                XCTAssertEqual(loadedPosts.first?.id, 1, "First post should have ID 1")
-                print("✅ Successfully loaded posts with correct data")
-            } else {
-                XCTFail("Expected loaded state with posts")
-            }
-            expectation.fulfill()
+        if case .loaded(let loadedPosts) = sut.state {
+            XCTAssertEqual(loadedPosts.count, 2, "Should load exactly 2 posts")
+            XCTAssertEqual(loadedPosts.first?.id, 1, "First post should have ID 1")
+            print("Successfully loaded posts with correct data")
+        } else {
+            XCTFail("Expected loaded state with posts")
         }
-        await fulfillment(of: [expectation], timeout: 1.0)
     }
     
     func test_fetchPosts_whenError_shouldUpdateState() async {
-        mockClient.result = .failure(NetworkError.invalidResponseType)
+        mockNetworkService.result = .failure(NetworkError.invalidResponseType)
         
-        sut.fetchPosts()
+        await sut.fetchPosts()
         
-        let expectation = XCTestExpectation(description: "Fetch posts error")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            if case .error = self.sut.state {
-                print("✅ Successfully handled network error")
-            } else {
-                XCTFail("Expected error state")
-            }
-            expectation.fulfill()
+        if case .error = sut.state {
+            print("Successfully handled network error")
+        } else {
+            XCTFail("Expected error state")
         }
-        await fulfillment(of: [expectation], timeout: 1.0)
     }
     
     func test_toggleFilter_shouldFilterPostsCorrectly() async {
@@ -70,25 +60,21 @@ final class PostsViewModelTests: XCTestCase {
             PostModel(userId: 1, id: 1, title: "Test", body: "Test body"),
             PostModel(userId: 1, id: 51, title: "Test 2", body: "Test body 2")
         ]
-        mockClient.result = .success(posts)
+        mockNetworkService.result = .success(posts)
         
-        sut.fetchPosts()
+        // Load posts first
+        await sut.fetchPosts()
         
-        // Wait for posts to load
-        let expectation = XCTestExpectation(description: "Load posts")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            self.sut.toggleFilter()
-            
-            if case .loaded(let filteredPosts) = self.sut.state {
-                XCTAssertEqual(filteredPosts.count, 1, "Should filter out posts with ID >= 50")
-                XCTAssertEqual(filteredPosts.first?.id, 1, "Remaining post should have ID < 50")
-                print("✅ Successfully filtered posts")
-            } else {
-                XCTFail("Expected loaded state with filtered posts")
-            }
-            expectation.fulfill()
+        // Then toggle filter
+        sut.toggleFilter()
+        
+        if case .loaded(let filteredPosts) = sut.state {
+            XCTAssertEqual(filteredPosts.count, 1, "Should filter out posts with ID >= 50")
+            XCTAssertEqual(filteredPosts.first?.id, 1, "Remaining post should have ID < 50")
+            print("Successfully filtered posts")
+        } else {
+            XCTFail("Expected loaded state with filtered posts")
         }
-        await fulfillment(of: [expectation], timeout: 1.0)
     }
     
     func test_toggleFilter_shouldToggleFilterFlag() {
@@ -100,26 +86,24 @@ final class PostsViewModelTests: XCTestCase {
         sut.toggleFilter()
         XCTAssertFalse(sut.isFiltered, "Should be unfiltered after second toggle")
         
-        print("✅ Successfully toggled filter state")
+        print("Successfully toggled filter state")
     }
     
     func test_initialState_shouldBeIdle() {
         if case .idle = sut.state {
-            print("✅ Successfully verified initial idle state")
+            print("Successfully verified initial idle state")
         } else {
             XCTFail("Expected idle state")
         }
     }
     
     func test_multipleFetchCalls_shouldOnlyFetchOnce() async {
-        let expectation = XCTestExpectation(description: "Fetch called")
-        mockClient.onFetch = { expectation.fulfill() }
+        mockNetworkService.onFetch = { }
         
-        sut.fetchPosts()
-        sut.fetchPosts() // Second call should be ignored
+        await sut.fetchPosts()
+        await sut.fetchPosts() // Second call should be ignored
         
-        await fulfillment(of: [expectation], timeout: 1.0)
-        XCTAssertEqual(mockClient.fetchCallCount, 1, "Should only fetch once despite multiple calls")
-        print("✅ Successfully prevented duplicate fetches")
+        XCTAssertEqual(mockNetworkService.fetchCallCount, 1, "Should only fetch once despite multiple calls")
+        print("Successfully prevented duplicate fetches")
     }
 }

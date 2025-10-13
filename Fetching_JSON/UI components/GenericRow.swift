@@ -7,23 +7,28 @@
 
 import SwiftUI
 
-struct GenericRow: View {
-    private let post: PostModel
+protocol RowDisplayable {
+    var title: String { get }
+    var subtitle: String { get }
+}
+
+struct GenericRow<Item: RowDisplayable>: View {
+    private let item: Item
     @State private var isExpanded = false
     
-    init(post: PostModel) {
-        self.post = post
+    init(item: Item) {
+        self.item = item
     }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(post.title)
+            Text(item.title)
                 .font(.headline)
                 .lineLimit(isExpanded ? nil : 2)
                 .fixedSize(horizontal: false, vertical: true)
                 .animation(nil, value: isExpanded)
             
-            Text(post.body)
+            Text(item.subtitle)
                 .font(.subheadline)
                 .foregroundColor(.secondary)
                 .lineLimit(isExpanded ? nil : 3)
@@ -53,4 +58,8 @@ struct GenericRow: View {
             }
         }
     }
+}
+
+extension PostModel: RowDisplayable {
+    var subtitle: String { body }
 }
