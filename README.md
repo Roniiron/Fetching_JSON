@@ -11,7 +11,6 @@ Developed as a one-hour take-home project to demonstrate clean architecture, Swi
 - Loading and error states  
 - Smooth animations for expand/collapse
 
----
 
 ## Architecture
 
@@ -21,14 +20,12 @@ Developed as a one-hour take-home project to demonstrate clean architecture, Swi
 - **NetworkService**: Async HTTP client using `URLSession`
 - **GenericRow**: Reusable UI component
 
----
 
 ## Setup
 
 1. Open `Fetching_JSON.xcodeproj` in Xcode
 2. Build and run (iOS 15.0+)
 
----
 
 ## Key Implementation Details
 
@@ -38,7 +35,6 @@ Developed as a one-hour take-home project to demonstrate clean architecture, Swi
 - **Error Handling**: Comprehensive error management with custom types
 - **State Management**: Clean state handling with enum cases
 
----
 
 ## Testing
 
